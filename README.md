@@ -13,12 +13,12 @@ Helps in analyzing:
 ### 1. Clone & configure
 
 ```bash
-git clone https://github.com/your-org/video-rag
-cd video-rag
+git clone https://github.com/Shabin2003/Youtube-CTA-analyzer
+cd Youtube-CTA-analyzer
 
 # Backend
 cd backend/.env
-# Fill in ANTHROPIC_API_KEY, COHERE_API_KEY, PINECONE_API_KEY
+# Fill in GROQ_API_KEY, COHERE_API_KEY, PINECONE_API_KEY
 
 # Frontend
 cd frontend/.env
@@ -57,11 +57,11 @@ Browser
          │
          ├─ ingest.py          yt-dlp + youtube-transcript-api
          ├─ vector_store.py    Cohere embed → Pinecone upsert/query
-         └─ rag_graph.py       LangGraph: router → retrieve → Claude stream
+         └─ rag_graph.py       LangGraph: router → retrieve → Groq stream
                   │
                   ├─ Pinecone (cosine, serverless, us-east-1)
                   ├─ Cohere embed-english-v3.0
-                  └─ Anthropic claude-sonnet-4-20250514
+                  └─ Groq llama-3.1-8b-instant
 ```
 
 ### Why this stack?
@@ -148,7 +148,7 @@ data: [DONE]
 See `backend/.env.example`:
 
 ```
-GROQ_API_KEY=     # claude-sonnet-4
+GROQ_API_KEY=     # llama-3.1-8b-instant
 COHERE_API_KEY=        # embed-english-v3.0
 PINECONE_API_KEY=      # serverless index auto-created
 PINECONE_INDEX_NAME=   # default: video-rag
